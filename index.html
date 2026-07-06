@@ -328,6 +328,86 @@
   .author-card p{font-size:0.92rem; color:var(--ink-soft);}
   .author-card .books{margin-top:12px; font-size:0.82rem; color:var(--sage); font-style:italic;}
 
+  /* ---------- PUBLIER / SOUMISSION MANUSCRIT ---------- */
+  .submit-grid{
+    display:grid; grid-template-columns:0.92fr 1.08fr; gap:56px;
+    margin-top:56px; align-items:start;
+  }
+  .requirements{
+    background:var(--navy); color:#E7E1D2;
+    border-radius:6px; padding:44px 40px;
+    box-shadow:var(--shadow);
+    position:sticky; top:110px;
+  }
+  .requirements h3{color:#F9F5EA; font-size:1.35rem; margin-bottom:6px;}
+  .requirements .req-intro{color:#C9C2B2; font-size:0.92rem; margin-bottom:26px;}
+  .req-list{list-style:none; display:flex; flex-direction:column; gap:18px;}
+  .req-list li{display:flex; gap:14px; align-items:flex-start;}
+  .req-list .req-icon{
+    flex:0 0 26px; width:26px; height:26px; margin-top:2px;
+    border-radius:50%; background:rgba(198,138,46,0.15);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .req-list .req-icon svg{width:14px; height:14px; stroke:var(--gold-light);}
+  .req-list .req-t{font-size:0.94rem; color:#F6F1E7; font-weight:600; display:block; margin-bottom:2px;}
+  .req-list .req-d{font-size:0.84rem; color:#B7B0A0; line-height:1.5;}
+  .req-note{
+    margin-top:28px; padding-top:22px; border-top:1px solid rgba(198,138,46,0.25);
+    font-size:0.82rem; color:#B7B0A0; font-style:italic;
+  }
+
+  .submit-form{
+    background:#fff; border:1px solid var(--line);
+    border-radius:6px; padding:44px 40px; box-shadow:var(--shadow);
+  }
+  .submit-form h3{font-size:1.35rem; margin-bottom:6px;}
+  .submit-form .form-intro{color:var(--ink-soft); font-size:0.92rem; margin-bottom:30px;}
+  .field{margin-bottom:22px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .field label{
+    display:block; font-size:0.76rem; font-weight:600; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--navy); margin-bottom:8px;
+  }
+  .field label .req-star{color:var(--terracotta); margin-left:2px;}
+  .field input, .field select, .field textarea{
+    width:100%; font-family:'Public Sans', sans-serif; font-size:0.94rem;
+    color:var(--ink); background:var(--cream);
+    border:1px solid rgba(34,31,26,0.14); border-radius:3px;
+    padding:12px 14px; transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .field textarea{resize:vertical; min-height:130px; line-height:1.5;}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--gold); background:#fff;
+    box-shadow:0 0 0 3px rgba(198,138,46,0.14);
+  }
+  .field select{appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C68A2E' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; padding-right:40px;
+  }
+  .file-drop{
+    border:1.5px dashed var(--line); border-radius:4px; background:var(--cream);
+    padding:26px 20px; text-align:center; cursor:pointer;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .file-drop:hover{border-color:var(--gold); background:#fff;}
+  .file-drop svg{width:30px; height:30px; stroke:var(--gold); margin:0 auto 10px;}
+  .file-drop .fd-main{font-size:0.9rem; color:var(--navy); font-weight:600;}
+  .file-drop .fd-sub{font-size:0.78rem; color:var(--ink-soft); margin-top:4px;}
+  .file-drop.has-file{border-style:solid; border-color:var(--sage); background:#fff;}
+  .file-drop input[type=file]{display:none;}
+  .consent{display:flex; gap:12px; align-items:flex-start; margin-bottom:26px;}
+  .consent input{margin-top:3px; width:16px; height:16px; accent-color:var(--gold); flex:0 0 auto; cursor:pointer;}
+  .consent label{font-size:0.82rem; color:var(--ink-soft); line-height:1.5; letter-spacing:0; text-transform:none; font-weight:400; margin:0;}
+  .submit-form .btn{width:100%; padding:15px;}
+  .form-note{
+    margin-top:16px; font-size:0.78rem; color:var(--sage); text-align:center; font-style:italic;
+  }
+  .form-success{
+    display:none; text-align:center; padding:20px 0 4px;
+    font-size:0.9rem; color:var(--sage); font-weight:600;
+  }
+  .form-success.show{display:block;}
+
   /* Blog */
   .blog-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:56px;}
   .blog-card img{width:100%; height:190px; object-fit:cover; border-radius:2px; margin-bottom:20px;}
@@ -403,6 +483,8 @@
     .authors-grid, .blog-grid{grid-template-columns:repeat(2,1fr);}
     .gallery-strip{grid-template-columns:1fr 1fr;}
     .book-lifestyle{display:none;}
+    .submit-grid{grid-template-columns:1fr; gap:36px;}
+    .requirements{position:static;}
   }
   @media (max-width:720px){
     nav, .nav-actions .btn-outline{display:none;}
@@ -410,6 +492,8 @@
     section{padding:80px 0;}
     .collections-grid{grid-template-columns:repeat(2,1fr);}
     .why-grid, .authors-grid, .blog-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr; gap:0;}
+    .requirements, .submit-form{padding:34px 26px;}
     .gallery-strip{grid-template-columns:1fr;}
     .book-feature{padding:36px 24px;}
     .footer-top{flex-direction:column;}
@@ -431,6 +515,7 @@
         <li><a href="#mission">Notre mission</a></li>
         <li><a href="#collections">Catalogue</a></li>
         <li><a href="#auteurs">Auteurs</a></li>
+        <li><a href="#publier">Soumettre un manuscrit</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#contact">Nous contacter</a></li>
       </ul>
@@ -448,6 +533,7 @@
     <li><a href="#mission">Notre mission</a></li>
     <li><a href="#collections">Catalogue</a></li>
     <li><a href="#auteurs">Auteurs</a></li>
+    <li><a href="#publier">Soumettre un manuscrit</a></li>
     <li><a href="#blog">Blog</a></li>
     <li><a href="#contact">Nous contacter</a></li>
   </ul>
@@ -657,6 +743,121 @@
   </div>
 </section>
 
+<section id="publier">
+  <div class="container">
+    <div class="eyebrow reveal">Publier chez nous</div>
+    <h2 class="reveal" style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:8px;">Vous portez un manuscrit&nbsp;? Confiez-le au Continuum.</h2>
+    <p class="lede reveal" style="font-size:1rem;">Nous accueillons des textes qui transmettent un héritage, éclairent un parcours ou nourrissent la famille et le développement de soi. Lisez nos exigences, puis soumettez votre projet en quelques minutes.</p>
+
+    <div class="submit-grid">
+      <!-- Colonne exigences -->
+      <aside class="requirements reveal">
+        <h3>Nos exigences éditoriales</h3>
+        <p class="req-intro">Pour que votre soumission soit étudiée par notre comité, assurez-vous de respecter les points suivants.</p>
+        <ul class="req-list">
+          <li>
+            <span class="req-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><span class="req-t">Une ligne éditoriale partagée</span><span class="req-d">Littérature jeunesse, développement personnel, famille ou récit de vie — un texte qui aide à « s'ouvrir sans se perdre ».</span></span>
+          </li>
+          <li>
+            <span class="req-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><span class="req-t">Un manuscrit abouti</span><span class="req-d">Texte complet, relu et corrigé, au format Word (.doc/.docx) ou PDF, en français.</span></span>
+          </li>
+          <li>
+            <span class="req-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><span class="req-t">Une présentation claire</span><span class="req-d">Interligne 1,5, pages numérotées, et un synopsis d'une demi-page résumant l'œuvre et son intention.</span></span>
+          </li>
+          <li>
+            <span class="req-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><span class="req-t">Un projet original</span><span class="req-d">Vous détenez les droits du texte, qui n'est pas déjà sous contrat avec un autre éditeur.</span></span>
+          </li>
+          <li>
+            <span class="req-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><span class="req-t">Quelques mots sur vous</span><span class="req-d">Une courte biographie et, si vous le souhaitez, le lien avec votre parcours ou votre communauté.</span></span>
+          </li>
+        </ul>
+        <p class="req-note">Nous étudions chaque manuscrit avec soin. Une réponse vous est adressée sous 6 à 8 semaines ; l'absence de réponse au-delà signifie que le projet n'a pas été retenu.</p>
+      </aside>
+
+      <!-- Colonne formulaire -->
+      <div class="submit-form reveal">
+        <h3>Soumettre mon manuscrit</h3>
+        <p class="form-intro">Les champs marqués d'un <span style="color:var(--terracotta)">*</span> sont obligatoires.</p>
+        <form id="manuscript-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="ms-prenom">Prénom <span class="req-star">*</span></label>
+              <input type="text" id="ms-prenom" name="prenom" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="ms-nom">Nom <span class="req-star">*</span></label>
+              <input type="text" id="ms-nom" name="nom" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ms-email">Courriel <span class="req-star">*</span></label>
+              <input type="email" id="ms-email" name="email" autocomplete="email" placeholder="vous@exemple.com" required>
+            </div>
+            <div class="field">
+              <label for="ms-tel">Téléphone</label>
+              <input type="tel" id="ms-tel" name="telephone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ms-titre">Titre de l'œuvre <span class="req-star">*</span></label>
+              <input type="text" id="ms-titre" name="titre" required>
+            </div>
+            <div class="field">
+              <label for="ms-collection">Collection visée <span class="req-star">*</span></label>
+              <select id="ms-collection" name="collection" required>
+                <option value="" selected disabled>Choisir…</option>
+                <option>Jeunesse</option>
+                <option>Développement personnel</option>
+                <option>Famille</option>
+                <option>Parcours / Récit de vie</option>
+                <option>Je ne sais pas encore</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ms-synopsis">Synopsis &amp; intention <span class="req-star">*</span></label>
+            <textarea id="ms-synopsis" name="synopsis" placeholder="Résumez votre œuvre en quelques lignes : de quoi parle-t-elle, à qui s'adresse-t-elle, et pourquoi l'avez-vous écrite ?" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ms-bio">Votre biographie</label>
+            <textarea id="ms-bio" name="biographie" style="min-height:90px;" placeholder="Quelques mots sur vous et votre parcours."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ms-fichier">Manuscrit (.doc, .docx ou .pdf) <span class="req-star">*</span></label>
+            <label class="file-drop" id="file-drop" for="ms-fichier">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              <span class="fd-main" id="fd-main">Cliquez pour joindre votre fichier</span>
+              <span class="fd-sub">Formats acceptés : .doc, .docx, .pdf — 20 Mo max.</span>
+              <input type="file" id="ms-fichier" name="manuscrit" accept=".doc,.docx,.pdf" required>
+            </label>
+          </div>
+
+          <div class="consent">
+            <input type="checkbox" id="ms-consent" name="consent" required>
+            <label for="ms-consent">Je certifie détenir les droits de ce texte et j'accepte que Les Éditions Le Continuum conservent mes données afin d'étudier ma soumission. <span class="req-star">*</span></label>
+          </div>
+
+          <button type="submit" class="btn btn-gold">Soumettre mon manuscrit</button>
+          <p class="form-note">Un accusé de réception vous sera envoyé à contact@leseditionslecontinuum.com.</p>
+          <p class="form-success" id="form-success">Merci&nbsp;! Votre manuscrit a bien été préparé pour l'envoi. Nous revenons vers vous sous 6 à 8 semaines.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="blog">
   <div class="container">
     <div class="eyebrow reveal">Le blog</div>
@@ -728,6 +929,7 @@
             <li><a href="#mission">Notre mission</a></li>
             <li><a href="#collections">Catalogue</a></li>
             <li><a href="#auteurs">Auteurs</a></li>
+            <li><a href="#publier">Soumettre un manuscrit</a></li>
             <li><a href="#blog">Blog</a></li>
           </ul>
         </div>
@@ -779,6 +981,40 @@
     });
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
+
+  /* ---- Formulaire de soumission de manuscrit ---- */
+  const msForm = document.getElementById('manuscript-form');
+  if (msForm) {
+    const fileInput = document.getElementById('ms-fichier');
+    const fileDrop = document.getElementById('file-drop');
+    const fdMain = document.getElementById('fd-main');
+    const formSuccess = document.getElementById('form-success');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        fdMain.textContent = fileInput.files[0].name;
+        fileDrop.classList.add('has-file');
+      } else {
+        fdMain.textContent = 'Cliquez pour joindre votre fichier';
+        fileDrop.classList.remove('has-file');
+      }
+    });
+
+    msForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!msForm.checkValidity()) {
+        msForm.reportValidity();
+        return;
+      }
+      // TODO: brancher l'envoi réel (service de formulaire ou backend) ici.
+      // Pour l'instant : confirmation visuelle uniquement, aucune donnée n'est transmise.
+      formSuccess.classList.add('show');
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      msForm.reset();
+      fdMain.textContent = 'Cliquez pour joindre votre fichier';
+      fileDrop.classList.remove('has-file');
+    });
+  }
 </script>
 
 </body>
